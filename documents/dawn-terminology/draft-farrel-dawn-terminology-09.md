@@ -57,6 +57,9 @@ resources (e.g., AI agents).  The intention is that this common set of
 terms can be used by other documents related to DAWN and so achieve
 consistency of meaning across the space.
 
+Note that this document deliberately limits itself to defining terms that are directly
+in scope for DAWN. Related terms are deliberately excluded.
+
 --- middle
 
 {: #sec-intro}
@@ -88,7 +91,9 @@ to independently publish discovery information. Such a mechanism needs to
 use a name-based index system.
 
 This document defines common terminology for use in documents that discuss
-Discovery of Agents With Names (DAWN).
+Discovery of Agents With Names (DAWN). Note that this document deliberately 
+limits itself to defining terms that are directly in scope for DAWN. Related
+terms are deliberately excluded.
 
 {: #sec-scope}
 ## Discovery Scope
@@ -103,7 +108,7 @@ This "discovery ecosystem" can be broken down into many component functions
 as described in {{?I-D.farrel-dawn-discovery-context}}, but for the sake of
 this document and the DAWN work, the only function in scope is "discovery lookup"
 based on a minimum viable dataset (protocol, identifying properties) with return
-of a set of minimum discoverable information (including reachability).
+of a set of discovery information (including reachability).
 
 {: #sec-terms}
 # Terminology
@@ -137,13 +142,6 @@ in {{term-table}}.
 |              | Attribute                        |
 |              | Property                         |
 |              | Capability Card                  |
-|              | Trust Indicator                  |
-| Registration |                                  |
-|              | Capability Exposure              |
-|              | Registrar                        |
-|              | Discoverable Object Validation   |
-| Selection    |                                  |
-|              | Capability Exchange              |
 
 ~~~~
 {: #term-table title="Key DAWN Terms in a Readable Order" artwork-align="center"}
@@ -190,28 +188,10 @@ Capability Card:
   entity. A capability card may also include human-readable information
   as well as authentication/security certification data.
 
-Capability Exposure:
-: The processes by which entities expose their capabilities. Such exposure
-  may be part of the registration or management of discovery information prior to the discovery processes, or achieved
-  through an interaction with an entity. (See also, Capability Exchange.)
-
-Capability Exchange:
-: The processes by which entities exchange details between each other of what they can do,
-  dynamic status information, and which particular features or functions
-  they wish to engage.
-  
-: Capability exposure, exchange, and negotiation are out of scope for DAWN, but
-  will form an essential part of the entity ecosystem enabling the selection and
-  operation of entities.
-
 Discoverable Object:
 : An information object that is discoverable and includes information that
   defines what an entity is, what attributes it possesses, how to reach the
   associated entity, etc.  May be represented as a capability card.
-
-Discoverable Object Validation:
-: The process that verifies a discoverable object, ensures its compliance
-  to referenced standards, and makes it available to be discovered.
 
 Discovered Entity:
 : An entity whose properties are returned as the result of a discovery
@@ -239,8 +219,8 @@ Discovery Information:
   discovering entity to decide whether later interaction is possible
   and desirable. This should be considered in terms of the Minimum 
   Discoverable Information (q.v.) of which Discovery Information is a 
-  subset, and compared with the broader set of information that forms
-  part of the Capability Exchange (q.v.).
+  subset, and compared with the broader set of information that may be
+  exchanged during in direct agent-to-agent communication.
 
 Discovery Mechanism:
 : A protocol, system, or method used to perform discovery.  Examples
@@ -287,32 +267,6 @@ Property:
   DAWN, the properties are those needed by a client for it to be able to determine a communication means (i.e.,
   a protocol) and achieve communication. 
 
-Registrar:
-: An entity or system responsible for accepting and maintaining records
-  about entities that wish to be discoverable. Acts as a go-between for
-  registrants and registries through the process of registration.  Note
-  that not all registrations require the use of a registrar, and that the
-  registrar in a DAWN system is not necessarily the DNS registrar {{?RFC9499}}.
-
-Registration:
-: The steps by which agents can register their existence via a registrar.
-  This should include attestation and other security mechanisms.
-: Registration
-  is out of scope for DAWN, but the information that can be discovered and the
-  trust with which that information is treated are key to any complete system.
-
-Selection:
-: The mechanisms and policies by which an entity determines which
-  discovered entities it will interact with.
-:  Selection is out of scope
-  for DAWN, but depends on information obtained through discovery.
-
-Trust Indicator:
-: Information associated with an entity that allows a discovering party
-  to assess the trustworthiness or provenance of the entity and its
-  advertised properties.  Examples include digital signatures,
-  certificates, and attestations.
-
 {: #sec-iana}
 # IANA Considerations
 
@@ -335,10 +289,8 @@ solution/architecture documents.
 This document only defines a set of terms.  It does not introduce any
 issues that require privacy consideration.
 
-However, this document does use the concepts of names and identities, locations, reachability, 
-operational status, capabilities, and trust indicators, so it should be clear that discovery
-has significant privacy considerations.  It is anticipated that these will be addressed in the
-DAWN solution/architecture documents.
+However, it should be clear that discovery has significant security implications. It is
+anticipated that these will be addressed in the DAWN solution/architecture documents.
 
 {: #sec-operations}
 # Operational Considerations
