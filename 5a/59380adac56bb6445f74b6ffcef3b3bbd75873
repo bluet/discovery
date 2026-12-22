@@ -1,0 +1,19 @@
+documents/dawn-terminology/draft-farrel-dawn-terminology-10.xml
+  s_4b90615a19d8fe::t_d0e70e0c54835e 257,268,377
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5a59380adac56bb6445f74b6ffcef3b3bbd75873",
+  "prompts": {},
+  "sessions": {
+    "s_4b90615a19d8fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c36976e0-42f0-4ef3-96f2-f86477b27440",
+        "model": "unknown"
+      },
+      "human_author": "BlueT - Matthew Lien - 練喆明 <BlueT@BlueT.org>"
+    }
+  }
+}
