@@ -1,0 +1,19 @@
+documents/usecases/draft-kay-dawn-use-cases-03.md
+  s_4b90615a19d8fe::t_38e3c03778c18e 93,202,209-212,746-873,892-897,952-954
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b49a6599e1639f3a6f5da26b1a2c7f4b6c039c1",
+  "prompts": {},
+  "sessions": {
+    "s_4b90615a19d8fe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c36976e0-42f0-4ef3-96f2-f86477b27440",
+        "model": "claude-mythos-5-2"
+      },
+      "human_author": "BlueT - Matthew Lien - 練喆明 <BlueT@BlueT.org>"
+    }
+  }
+}
