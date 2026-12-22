@@ -15,7 +15,7 @@
 <!ENTITY I-D.farrel-dawn-discovery-context SYSTEM "http://xml2rfc.ietf.org/public/rfc/bibxml3/reference.I-D.farrel-dawn-discovery-context.xml">
 ]>
 
-<rfc ipr="trust200902" docName="draft-farrel-dawn-terminology-09" category="info" submissionType="IETF">
+<rfc ipr="trust200902" docName="draft-farrel-dawn-terminology-10" category="info" submissionType="IETF">
 
   <front>
     <title abbrev="DAWN Terminology">Terminology for the Discovery of Agents With Names (DAWN)</title>
