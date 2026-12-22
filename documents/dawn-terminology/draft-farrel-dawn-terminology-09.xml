@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<?rfc toc="yes"?>
+<?rfc tocompact="yes"?>
+<?rfc tocdepth="3"?>
+<?rfc tocindent="yes"?>
+<?rfc symrefs="yes"?>
+<?rfc sortrefs="yes"?>
+<?rfc comments="yes"?>
+<?rfc inline="yes"?>
+<?rfc compact="yes"?>
+<?rfc subcompact="no"?>
+
+<!DOCTYPE rfc SYSTEM "rfc2629.dtd" [
+<!ENTITY RFC9499 SYSTEM "http://xml.resource.org/public/rfc/bibxml/reference.RFC.9499.xml">
+<!ENTITY I-D.farrel-dawn-discovery-context SYSTEM "http://xml2rfc.ietf.org/public/rfc/bibxml3/reference.I-D.farrel-dawn-discovery-context.xml">
+]>
+
+<rfc ipr="trust200902" docName="draft-farrel-dawn-terminology-09" category="info" submissionType="IETF">
+
+  <front>
+    <title abbrev="DAWN Terminology">Terminology for the Discovery of Agents With Names (DAWN)</title>
+    <seriesInfo name="Internet-Draft" value="draft-farrel-dawn-terminology-09"/>
+
+    <author initials="A." surname="Farrel" fullname="Adrian Farrel">
+      <organization>Old Dog Consulting</organization>
+      <address>
+        <postal>
+          <country>UK</country>
+        </postal>
+        <email>adrian@olddog.co.uk</email>
+      </address>
+    </author>
+
+    <author initials="K." surname="Yao" fullname="Kehan Yao">
+      <organization>China Mobile</organization>
+      <address>
+        <postal>
+          <country>China</country>
+        </postal>
+        <email>yaokehan@chinamobile.com</email>
+      </address>
+    </author>
+
+    <author initials="R." surname="Schott" fullname="Roland Schott">
+      <organization>Deutsche Telekom</organization>
+      <address>
+        <postal>
+          <country>Germany</country>
+        </postal>
+        <email>Roland.Schott@telekom.de</email>
+      </address>
+    </author>
+
+    <author initials="N." surname="Williams" fullname="Nic Williams">
+      <organization>Infoblox</organization>
+      <address>
+        <postal>
+          <country>USA</country>
+        </postal>
+        <email>nwilliams@infoblox.com</email>
+      </address>
+    </author>
+
+    <date year="2026" month="December" day="22"/>
+    <area>INT</area>
+
+    <keyword>discovery</keyword>
+    <keyword>agents</keyword>
+    <keyword>AI</keyword>
+
+    <abstract>
+
+      <t>The proliferation of distributed Artificial Intelligence (AI) systems and
+         agents has created a need for interoperable mechanisms for components of AI
+         systems to discover each other using a name-based index system.</t>
+
+      <t>This document defines terminology for Discovery of Agents With Names (DAWN), focusing
+         on the terms necessary to describe the discovery of information about AI systems and
+         resources (e.g., AI agents).  The intention is that this common set of
+         terms can be used by other documents related to DAWN and so achieve
+         consistency of meaning across the space.</t>
+
+      <t>Note that this document deliberately limits itself to defining terms that are directly
+         in scope for DAWN. Related terms are deliberately excluded.</t>
+
+    </abstract>
+
+  </front>
+
+  <middle>
+
+    <section anchor="sec-intro">
+      <name>Introduction</name>
+
+      <t>Distributed systems increasingly rely on the dynamic composition
+         of services, agents, and workloads that may not have pre-configured connectivity
+         relationships.  In an AI-based system, an AI agent may need to find another agent
+         with specific capabilities.</t>
+
+      <t>In these cases an AI agent needs knowledge of remote agents before
+         interaction can proceed: what they are, what they offer, and whether
+         they can be trusted.  Such knowledge could be obtained through static
+         configuration, but this approach is impractical at scale and across
+         organisational boundaries.  Automated discovery mechanisms are therefore
+         needed.</t>
+
+      <t>Today, where automated discovery of AI agents exists, it is typically handled through
+         proprietary directories or platform-specific mechanisms.  These
+         approaches do not scale across organisational boundaries and create
+         fragmented ecosystems where entities cannot find other entities managed by
+         other organisations.</t>
+
+      <t>An interoperable mechanism for the discovery of AI systems and
+         resources (e.g., AI agents) is needed that builds on existing
+         protocols and tools, benefits from an established trust model, supports
+         proven delegation and federation architectures, and allows organisations
+         to independently publish discovery information. Such a mechanism needs to
+         use a name-based index system.</t>
+
+      <t>This document defines common terminology for use in documents that discuss
+         Discovery of Agents With Names (DAWN). Note that this document deliberately
+         limits itself to defining terms that are directly in scope for DAWN. Related
+         terms are deliberately excluded.</t>
+
+      <section anchor="sec-scope">
+        <name>Discovery Scope</name>
+
+        <t>It may help the reader if they understand the broader discovery ecosystem.
+           Information must be registered to the discovery system, may be managed and
+           updated, can then be discovered by other AI agents. Additional detailed
+           information may be exchanged following initial discovery, and this part
+           of the process may also include negotiation of capabilities.</t>
+
+        <t>This "discovery ecosystem" can be broken down into many component functions
+           as described in <xref target="I-D.farrel-dawn-discovery-context"/>, but for the sake of
+           this document and the DAWN work, the only function in scope is "discovery lookup"
+           based on a minimum viable dataset (protocol, identifying properties) with return
+           of a set of discovery information (including reachability).</t>
+
+      </section>
+
+    </section>
+
+    <section anchor="sec-terms">
+      <name>Terminology</name>
+
+      <t>The terms presented in this section are in alphabetic order for ease of
+         reference.  For those wishing to read this document to gain an understanding
+         of the DAWN scenery, it is recommended to read the terms in the order presented
+         in <xref target="term-table"/>.</t>
+
+      <figure anchor="term-table">
+        <name>Key DAWN Terms in a Readable Order</name>
+        <artwork align="center">
+          <![CDATA[
+| Core term    | Subsidiary term                  |
+|--------------|----------------------------------|
+| Entity       |                                  |
+|              | Named Entity                     |
+|              | Agent                            |
+|              | AI Agent                         |
+|              | AI Resource                      |
+|              | AI System                        |
+|              | Discovering Entity               |
+|              | Discovered Entity                |
+| Discovery    |                                  |
+|              | Discovery Information            |
+|              | Discoverable Object              |
+|              | Minimum Viable Dataset           |
+|              | Minimum Discoverable Information |
+|              | Discovery Mechanism              |
+|              | Discovery Scope                  |
+| Capability   |                                  |
+|              | Function                         |
+|              | Attribute                        |
+|              | Property                         |
+|              | Capability Card                  |
+          ]]>
+        </artwork>
+      </figure>
+
+      <dl>
+        <dt>Agent:</dt>
+        <dd>
+          <t>A software entity that acts autonomously or semi-autonomously on behalf of a
+             user, organisation, or system.  An agent may initiate interactions
+             with other entities, make decisions, and perform tasks.</t>
+        </dd>
+        <dt>AI Agent:</dt>
+        <dd>
+          <t>An instance of a specific class of agent that employs artificial intelligence
+             techniques.</t>
+        </dd>
+        <dt>AI Resource:</dt>
+        <dd>
+          <t>An identifiable entity or service that provides AI-related functionality, enables
+             access to such functionality, or facilitates the discovery of other AI resources. Examples
+             include AI agents, AI models, and AI inference services.  An AI resource does
+             not necessarily perform AI processing itself and may represent an entire AI system or an
+             individually accessible component of one.</t>
+        </dd>
+        <dt>AI system:</dt>
+        <dd>
+          <t>A system that uses AI to process inputs and generate outputs such as predictions,
+             content generation, recommendations, or decisions, to achieve objectives.  An AI system may
+             comprise multiple interacting components such as AI agents or AI resources.</t>
+        </dd>
+        <dt>Attribute:</dt>
+        <dd>
+          <t>A property, feature, capability, skill, etc., that an entity
+             possesses or may have access to, such as skill type,
+             communication language, capacity, task description, contact information,
+             ID, etc. The attributes of an entity form a full detailed set of information
+             about the entity not all of which is necessarily available to be discovered
+             or communicated to other entities. (See also, properties and capability.)</t>
+        </dd>
+        <dt>Capability:</dt>
+        <dd>
+          <t>A description of the functions, services, or actions that an entity
+             can perform. Capabilities may be described using structured schemas
+             such as capability cards.</t>
+        </dd>
+        <dt>Capability Card:</dt>
+        <dd>
+          <t>A structured, machine-readable description of an entity's
+             capabilities and the way to interface to the entity.  Variants include agent cards, task cards,
+             resource cards, tool cards, and skill cards depending on the type of
+             entity. A capability card may also include human-readable information
+             as well as authentication/security certification data.</t>
+        </dd>
+        <dt>Discoverable Object:</dt>
+        <dd>
+          <t>An information object that is discoverable and includes information that
+             defines what an entity is, what attributes it possesses, how to reach the
+             associated entity, etc.  May be represented as a capability card.</t>
+        </dd>
+        <dt>Discovered Entity:</dt>
+        <dd>
+          <t>An entity whose properties are returned as the result of a discovery
+             process. A discovered entity may be a specific instance or a member of
+             a class of entities that can perform a desired function. In the context of
+             DAWN, a discovered entity is an AI system or AI resource (e.g., an AI agent).</t>
+        </dd>
+        <dt>Discovering Entity:</dt>
+        <dd>
+          <t>An entity (or its operator) that initiates the discovery process in
+             order to find other entities to interact with.</t>
+        </dd>
+        <dt>Discovery:</dt>
+        <dd>
+          <t>The process by which an entity or its operator locates other entities
+             that are capable of performing a desired function or providing a
+             desired service, and obtains sufficient information to initiate
+             interaction. In the context of DAWN, the discovery process is about
+             how a client can discover public properties of AI agents or AI resources
+             to facilitate subsequent interactions such as selection, invocation, or
+             communication. Specifically, this not does include open-ended searches, semantic
+             matching ranking, or selection of an AI resource based on capabilities or
+             user intent.</t>
+        </dd>
+        <dt>Discovery Information:</dt>
+        <dd>
+          <t>The information returned by a discovery mechanism that allows the
+             discovering entity to decide whether later interaction is possible
+             and desirable. This should be considered in terms of the Minimum
+             Discoverable Information (q.v.) of which Discovery Information is a
+             subset, and compared with the broader set of information that may be
+             exchanged during in direct agent-to-agent communication.</t>
+        </dd>
+        <dt>Discovery Mechanism:</dt>
+        <dd>
+          <t>A protocol, system, or method used to perform discovery.  Examples
+             include Domain Name System (DNS) based service discovery, directory services, and
+             distributed registries.</t>
+        </dd>
+        <dt>Discovery Scope:</dt>
+        <dd>
+          <t>The explicit domain over which discovery is performed. Discovery scope may be
+             specified in one or more dimensions, including but not limited to administrative
+             identifiers (e.g., DNS domain names, AS numbers), trust domains, topological or
+             distance metrics, geographic or jurisdictional boundaries, and temporal
+             constraints. Discovery scope bounds the search space and supports scalability,
+             relevance, and policy enforcement.</t>
+        </dd>
+        <dt>Entity:</dt>
+        <dd>
+          <t>A system component that communicates with other entities in a
+             peer-to-peer or client-server relationship.  In the context of DAWN, entities
+             include, but are not limited to, AI agents and AI resources.  However,
+             see the definition of "Discovered Entity."</t>
+        </dd>
+        <dt>Function:</dt>
+        <dd>
+          <t>The processing that an entity offers. Examples include task execution, data
+             transformation, inference, routing, steering, storage, and orchestration.</t>
+        </dd>
+        <dt>Minimum Discoverable Information (MDI):</dt>
+        <dd>
+          <t>The minimum amount of information an entity needs to provide to become
+             discoverable. This must include the Minimum Viable Dataset (q.v.) and the
+             Discovery Information (q.v.).</t>
+        </dd>
+        <dt>Minimum Viable Dataset (MVD):</dt>
+        <dd>
+          <t>The data that must be provided to the discovery mechanism to enable it to return
+             indications of Discovered Entities. The MVD is part of the Minimum Discoverable
+             Information (q.v.) and is likely returned to the client as part of the
+             Discovery Information (q.v.).</t>
+        </dd>
+        <dt>Named Entity:</dt>
+        <dd>
+          <t>An entity that is identified by a stable name within a naming system.
+             The naming system may be hierarchical (e.g., DNS) or flat.</t>
+        </dd>
+        <dt>Property:</dt>
+        <dd>
+          <t>A discoverable characteristic of an entity.  Properties include, but
+             are not limited to, communication protocols, capability cards, location,
+             trust indicators, and operational status. (Compare with attribute.) In
+             DAWN, the properties are those needed by a client for it to be able to determine a communication means (i.e.,
+             a protocol) and achieve communication.</t>
+        </dd>
+      </dl>
+    </section>
+
+    <section anchor="sec-iana">
+      <name>IANA Considerations</name>
+      <t>This document does not make any requests of IANA.</t>
+    </section>
+
+    <section anchor="sec-security">
+      <name>Security Considerations</name>
+      <t>This document only defines a set of terms.  It does not introduce any
+         issues that require security consideration.</t>
+      <t>However, this document does define Trust Indicator, attestation-dependent Registration,
+         and scope-based policy enforcement, and so it should be clear that discovery has significant
+         security implications.  It is anticipated that these will be addressed in the DAWN
+         solution/architecture documents.</t>
+    </section>
+
+    <section anchor="sec-privacy">
+      <name>Privacy Considerations</name>
+      <t>This document only defines a set of terms.  It does not introduce any
+         issues that require privacy consideration.</t>
+      <t>However, it should be clear that discovery has significant security implications. It is
+         anticipated that these will be addressed in the DAWN solution/architecture documents.</t>
+    </section>
+
+    <section anchor="sec-operations">
+      <name>Operational Considerations</name>
+      <t>This document only defines a set of terms.  It does not introduce any
+         issues that require operational consideration.</t>
+    </section>
+
+    <section anchor="acknowledgements">
+      <name>Acknowledgements</name>
+      <t>The authors wish to acknowledge the contributions of participants in
+         the DAWN discussions that shaped this document.</t>
+      <t>Jim Mozley, Med Boucadair, Chenguang Du, Daniel King, Benoit Claise,
+         Kaveh Ranjbar, Muhammad Awais Jadoon, Aditya Dogra, Frank Brockners,
+         John Kristoff, and Aleksandr Artamokhov provided useful reviews of this
+         document.</t>
+    </section>
+
+  </middle>
+
+  <back>
+
+    <references title="Informative References">
+      &I-D.farrel-dawn-discovery-context;
+      &RFC9499;
+    </references>
+
+    <section anchor="other-terms">
+      <name>Other Terms</name>
+
+      <t>This apendix lists a few additional terms that have been used in discussions but which are not
+         in scope for the work of the DAWN working group. These definitions are not normative and are presented only 
+         for context.</t>
+
+      <dl>
+        <dt>Capability Exposure:</dt>
+        <dd>
+          <t>The processes by which entities expose their capabilities. Such exposure
+             may be part of the registration or management of discovery information prior to the discovery processes, or achieved
+             through an interaction with an entity. (See also, Capability Exchange.)</t>
+        </dd>
+
+        <dt>Capability Exchange:</dt>
+        <dd>
+          <t>The processes by which entities exchange details between each other of what they can do,
+             dynamic status information, and which particular features or functions
+             they wish to engage.</t>
+        </dd>
+
+        <dt/>
+        <dd>
+          <t>Capability exposure, exchange, and negotiation are out of scope for DAWN, but
+             will form an essential part of the entity ecosystem enabling the selection and
+             operation of entities.</t>
+        </dd>
+
+        <dt>Discoverable Object Validation:</dt>
+        <dd>
+          <t>The process that verifies a discoverable object, ensures its compliance
+             to referenced standards, and makes it available to be discovered.</t>
+        </dd>
+
+        <dt>Registrar:</dt>
+        <dd>
+          <t>An entity or system responsible for accepting and maintaining records
+             about entities that wish to be discoverable. Acts as a go-between for
+             registrants and registries through the process of registration.  Note
+             that not all registrations require the use of a registrar, and that the
+             registrar in a DAWN system is not necessarily the DNS registrar <xref target="RFC9499"/>.</t>
+        </dd>
+
+        <dt>Registration:</dt>
+        <dd>
+          <t>The steps by which agents can register their existence via a registrar.
+             This should include attestation and other security mechanisms.</t>
+        </dd>
+
+        <dt/>
+        <dd>
+          <t>Registration
+             is out of scope for DAWN, but the information that can be discovered and the
+             trust with which that information is treated are key to any complete system.</t>
+        </dd>
+
+        <dt>Selection:</dt>
+        <dd>
+          <t>The mechanisms and policies by which an entity determines which
+             discovered entities it will interact with.</t>
+        </dd>
+
+        <dt/>
+        <dd>
+          <t>Selection is out of scope
+             for DAWN, but depends on information obtained through discovery.</t>
+        </dd>
+
+        <dt>Trust Indicator:</dt>
+        <dd>
+          <t>Information associated with an entity that allows a discovering party
+             to assess the trustworthiness or provenance of the entity and its
+             advertised properties. Examples include digital signatures,
+             certificates, and attestations.</t>
+        </dd>
+      </dl>
+
+    </section>
+
+  </back>
+
+</rfc>
